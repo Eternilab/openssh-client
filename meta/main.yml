@@ -1,0 +1,21 @@
+---
+dependencies: []
+
+galaxy_info:
+  role_name: openssh_client
+  namespace: eternilab
+  author: "Sylvain Leroy <sylvain.leroy@eternilab.com>"
+  description: Configuration du client OpenSSH
+  min_ansible_version: "2.14"
+  company: "Eternilab"
+  license: "MIT"
+  platforms:
+    - name: Debian
+      versions:
+        - all
+    - name: FreeBSD
+      versions:
+        - all
+  galaxy_tags:
+    - ssh
+    - openssh

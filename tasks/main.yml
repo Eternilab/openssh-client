@@ -1,0 +1,5 @@
+---
+- name: "Handling openssh-client role"
+  ansible.builtin.import_tasks: ssh.yml
+  tags:
+    - ssh

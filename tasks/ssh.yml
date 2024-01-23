@@ -1,0 +1,27 @@
+---
+- name: Be sure ssh client is installed (APT based)
+  ansible.builtin.apt:
+    pkg: 'openssh-client'
+    state: present
+  become: true
+  when: ansible_pkg_mgr == 'apt'
+  tags:
+    - install
+
+# # Part of the base package
+# - name: Be sure ssh is installed (FreeBSD based)
+#   pkgng:
+#     name: 'ssh'
+#     state: present
+#   when: ansible_pkg_mgr == 'pkgng'
+#   tags:
+#     - install
+
+- name: Be sure ssh client is configured
+  ansible.builtin.template:
+    src: ssh_config.j2
+    dest: /etc/ssh/ssh_config
+    mode: '0644'
+  become: true
+  tags:
+    - conf
