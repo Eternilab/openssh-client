@@ -19,8 +19,10 @@ Include /etc/ssh/ssh_config.d/*.conf
 
 Host *
     ForwardAgent no
+### Conforme R28 Guide SSH ANSSI
     ForwardX11 no
     ForwardX11Trusted no
+### Fin conformité R28 Guide SSH ANSSI
 #   PasswordAuthentication yes
     HostbasedAuthentication no
     GSSAPIAuthentication no
@@ -32,8 +34,10 @@ Host *
     CheckHostIP yes
 #   AddressFamily any
 #   ConnectTimeout 0
+### Non Conforme R31 Guide SSH ANSSI. doit être passé à yes plus tard, sauf accept-new pour les postes de formation, les postes admins et le semaphore.
     StrictHostKeyChecking ask
-    VerifyHostKeyDNS yes
+### Conforme R31 Guide SSH ANSSI
+    VerifyHostKeyDNS ask
 #   IdentityFile ~/.ssh/identity
 #   IdentityFile ~/.ssh/id_rsa
 #   IdentityFile ~/.ssh/id_dsa
